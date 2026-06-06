@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do You Love Me? ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+text-align:center;
+position:relative;
+z-index:2;
+margin-top:80px;
+}
+
+h1{
+font-size:42px;
+margin-bottom:25px;
+color:#ff3b7f;
+}
+
+button{
+padding:15px 35px;
+font-size:22px;
+border:none;
+border-radius:16px;
+cursor:pointer;
+margin:10px;
+transition:0.3s;
+font-weight:bold;
+}
+
+#yesBtn{
+background:#ff4d88;
+color:white;
+}
+
+#noBtn{
+background:white;
+}
+
+#reason{
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+color:#555;
+min-height:30px;
+}
+
+.overlay-love{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:1;
+overflow:hidden;
+}
+
+.bg-heart{
+position:absolute;
+font-size:35px;
+opacity:.15;
+animation:float 10s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(110vh);
+}
+to{
+transform:translateY(-150px);
+}
+}
+
+.heart{
+position:absolute;
+font-size:30px;
+animation:fall 4s linear forwards;
+pointer-events:none;
+}
+
+@keyframes fall{
+from{
+transform:translateY(-100px);
+opacity:1;
+}
+to{
+transform:translateY(100vh);
+opacity:0;
+}
+}
+
+.cat{
+font-size:150px;
+animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+50%{
+transform:translateY(-20px);
+}
+}
+
+.firework{
+position:absolute;
+font-size:40px;
+animation:boom 1s forwards;
+pointer-events:none;
+}
+
+@keyframes boom{
+from{
+transform:scale(0);
+opacity:1;
+}
+to{
+transform:scale(3);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay-love" id="overlayLove"></div>
+
+<div class="container">
+
+<h1>Do You Love Me? ❤️</h1>
+
+<button id="yesBtn">YES 💖</button>
+<button id="noBtn">NO 😢</button>
+
+<div id="reason"></div>
+
+</div>
+
+<script>
+
+const overlayLove = document.getElementById("overlayLove");
+
+for(let i=0;i<35;i++){
+
+const heart=document.createElement("div");
+
+heart.className="bg-heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDelay=Math.random()*10+"s";
+
+overlayLove.appendChild(heart);
+
+}
+
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const reason=document.getElementById("reason");
+
+let noCount=0;
+
+const reasons=[
+"Kenapa pilih No? 😿",
+"Aku sedih 😭",
+"Yakin banget? 🙀",
+"Aku mulai nangis 🥺",
+"Masa No sih 😿",
+"Coba pikir lagi 😭",
+"Kasih kesempatan dong 🥺",
+"Terakhir nih 😾"
+];
+
+noBtn.addEventListener("click",()=>{
+
+reason.innerHTML=
+reasons[Math.min(noCount,reasons.length-1)];
+
+noCount++;
+
+let scale=1+(noCount*0.4);
+
+yesBtn.style.transform=`scale(${scale})`;
+
+if(noCount>=8){
+
+noBtn.style.display="none";
+
+yesBtn.style.position="fixed";
+yesBtn.style.top="0";
+yesBtn.style.left="0";
+yesBtn.style.width="100vw";
+yesBtn.style.height="100vh";
+yesBtn.style.borderRadius="0";
+yesBtn.style.fontSize="80px";
+
+reason.innerHTML=
+"Kucingnya sedih banget 😭❤️";
+}
+
+});
+
+yesBtn.addEventListener("click",()=>{
+
+document.body.innerHTML=`
+
+<div class="overlay-love" id="loveRain"></div>
+
+<div style="
+position:relative;
+z-index:2;
+text-align:center;
+margin-top:50px;
+">
+
+<h1>YAYYYY</h1>
+
+<div class="cat">🤓</div>
+
+<h2>just friend aja yak kita</h2>
+
+<p style="
+font-size:22px;
+margin-top:10px;
+">
+Yahahahaha justfriend 😹
+</p>
+
+</div>
+`;
+
+setInterval(createHeart,100);
+setInterval(createFirework,500);
+
+});
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="justfriend";
+
+heart.style.left=
+Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},4000);
+
+}
+
+function createFirework(){
+
+const items=[
+"😹",
+"🤓",
+"justfriend",
+"justfriend"
+];
+
+const fw=document.createElement("div");
+
+fw.className="firework";
+
+fw.innerHTML=
+items[Math.floor(Math.random()*items.length)];
+
+fw.style.left=
+Math.random()*100+"vw";
+
+fw.style.top=
+Math.random()*100+"vh";
+
+document.body.appendChild(fw);
+
+setTimeout(()=>{
+fw.remove();
+},1000);
+
+}
+
+</script>
+
+</body>
+</html>
